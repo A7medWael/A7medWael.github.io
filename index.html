@@ -347,6 +347,109 @@
     *,*::before,*::after{animation:none!important; transition:none!important}
     .anim,.reveal{opacity:1; transform:none}
   }
+
+  /* ================= Mobile pass (≤820px) ================= */
+  img,video{max-width:100%}
+  .hero-meta span,.hero-meta a{overflow-wrap:anywhere}
+
+  /* Nav: brand row on top, links wrap into their own row — no overlap, no squeeze */
+  @media (max-width:760px){
+    .nav-in{flex-wrap:wrap; gap:4px 10px; padding:10px 0 12px}
+    .nav-links{margin-left:0; width:100%; justify-content:center; gap:2px 4px}
+    .nav-links a{padding:9px 10px; font-size:.86rem; min-height:44px}
+    .nav-links a::after{left:10px; right:10px}
+  }
+
+  @media (max-width:640px){
+    html,body{overflow-x:hidden}
+    .wrap{padding:0 16px}
+
+    /* Sections: tighter rhythm, headings scale down */
+    section{padding:54px 0 4px}
+    .sec-head{gap:10px; margin-bottom:6px}
+    .sec-head h2{font-size:clamp(1.45rem,6.4vw,1.7rem)}
+    .sec-sub{font-size:.95rem; margin-bottom:24px}
+
+    /* Hero */
+    .hero{padding:50px 0 42px}
+    .orb-a{width:320px; height:320px; right:-130px; top:-130px}
+    .orb-b{width:280px; height:280px; left:-130px; top:230px}
+    .status{font-size:.78rem; line-height:1.45; padding:7px 12px; max-width:100%;
+      justify-content:center; text-align:center}
+    .hero h1{font-size:clamp(2.3rem,12vw,3.1rem); margin:20px 0 8px}
+    .hero .role{font-size:1.1rem; line-height:1.4}
+    .cta-row{flex-direction:column; gap:10px; margin-top:26px}
+    .cta-row .btn{width:100%; justify-content:center; min-height:52px; padding:13px 16px; font-size:.95rem}
+    .btn:hover{transform:none}
+    .hero-meta{flex-direction:column; gap:9px; margin-top:22px; font-size:.9rem}
+
+    /* Stats: 2×2 grid instead of a squeezed row */
+    .stats{display:grid; grid-template-columns:1fr 1fr; gap:22px 18px; margin-top:38px; padding-top:24px}
+    .stat{padding:0; border-left:0}
+    .stat .num{font-size:1.6rem}
+    .stat .lbl{font-size:.85rem}
+
+    /* Cards: comfortable single-column padding, no hover shifts */
+    .pillar{padding:22px 20px}
+    .skill-card{padding:20px}
+    .skill-card:hover,.mini:hover,.cert:hover{transform:none}
+    .mini{padding:20px 18px}
+    .cert{padding:20px 18px; gap:13px}
+    .cert .badge{width:44px; height:44px; border-radius:13px}
+    .cert .badge svg{width:22px; height:22px}
+
+    /* Timeline: slimmer rail so cards keep their width */
+    .timeline{margin-left:5px; padding-left:22px; gap:14px}
+    .tl-item{padding:20px 18px}
+    .tl-item:hover{transform:none}
+    .tl-item::before{left:-30px; top:27px; width:12px; height:12px}
+    .tl-top{gap:6px 10px}
+    .tl-when{margin-left:0; width:100%}
+
+    /* Projects */
+    .proj{border-radius:20px; margin-bottom:22px}
+    .proj:hover{transform:none}
+    .proj-body{padding:18px}
+    .proj-head{flex-direction:column; align-items:flex-start; gap:8px}
+    .proj-head h3{font-size:1.28rem}
+    .proj-kind{margin-left:0}
+    .proj-desc{font-size:.95rem}
+    .shot:hover img{transform:none}
+
+    /* Crepe: icon smaller, three phone shots share one row at a sane size */
+    .crepe-wrap{padding:20px 18px 2px; gap:18px}
+    .crepe-icon{width:92px; height:92px; border-radius:22px}
+    .crepe-icon:hover{transform:none}
+    .phones{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:12px 18px 0}
+    .phone{width:100%; border-radius:16px}
+    .phone:hover{transform:none}
+    .appstore-badge{width:100%; justify-content:center; min-height:54px}
+
+    /* Contact */
+    .contact{margin-top:44px; padding:36px 18px}
+    .contact .cta-row{flex-direction:column}
+    .contact .btn{width:100%; justify-content:center; font-size:.9rem; overflow-wrap:anywhere}
+    footer{font-size:.84rem}
+    footer a{overflow-wrap:anywhere}
+
+    /* Lightbox: fits the phone, close stays reachable */
+    .lightbox{padding:12px}
+    .lightbox img{max-height:78vh}
+    .lb-close{top:calc(12px + env(safe-area-inset-top,0px)); right:12px}
+    .lb-cap{bottom:calc(14px + max(env(safe-area-inset-bottom,0px), 0px)); font-size:.84rem}
+  }
+
+  /* Very small phones (~320px) */
+  @media (max-width:360px){
+    .nav-links a{padding:9px 7px; font-size:.82rem}
+    .hero h1{font-size:2.1rem}
+    .stat .num{font-size:1.45rem}
+    .stat .lbl{font-size:.82rem}
+    .phones{gap:8px; padding-left:14px; padding-right:14px}
+    .phone{border-radius:13px}
+    .tag{font-size:.8rem; padding:6px 11px}
+    .cert{flex-direction:column; gap:10px}
+  }
 </style>
 </head>
 <body>
